@@ -1,0 +1,214 @@
+page {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, #f4ede1 0%, #f8f2ea 40%, #fffaf3 100%);
+}
+
+.page-scroll {
+  height: calc(100vh - 88rpx);
+}
+
+.shell {
+  padding: 24rpx;
+}
+
+.hero-card,
+.panel-card,
+.stat-card,
+.task-card {
+  background: rgba(255, 250, 242, 0.92);
+  border: 2rpx solid rgba(92, 61, 44, 0.08);
+  box-shadow: 0 20rpx 50rpx rgba(101, 69, 50, 0.08);
+}
+
+.hero-card {
+  border-radius: 32rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.eyebrow,
+.section-kicker {
+  font-size: 22rpx;
+  letter-spacing: 4rpx;
+  text-transform: uppercase;
+  color: #bf5f2f;
+  font-weight: 700;
+}
+
+.hero-title,
+.section-title,
+.task-title,
+.stat-value {
+  color: #2f241f;
+}
+
+.hero-title {
+  margin-top: 12rpx;
+  font-size: 52rpx;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.hero-copy {
+  margin-top: 16rpx;
+  color: #7b6c61;
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.stat-card {
+  border-radius: 26rpx;
+  padding: 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.stat-label {
+  color: #8f7f72;
+  font-size: 24rpx;
+}
+
+.stat-value {
+  font-size: 46rpx;
+  font-weight: 700;
+}
+
+.panel-card {
+  border-radius: 32rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+}
+
+.section-head,
+.task-head,
+.task-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.section-head {
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  margin-top: 10rpx;
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.field {
+  width: 100%;
+  border-radius: 22rpx;
+  border: 2rpx solid rgba(92, 61, 44, 0.12);
+  background: rgba(255, 255, 255, 0.72);
+  padding: 22rpx 24rpx;
+  box-sizing: border-box;
+  margin-bottom: 18rpx;
+  font-size: 28rpx;
+  color: #2f241f;
+}
+
+.textarea {
+  min-height: 180rpx;
+}
+
+.context {
+  min-height: 220rpx;
+}
+
+.primary-btn,
+.ghost-btn,
+.mini-btn {
+  margin: 0;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+}
+
+.primary-btn {
+  background: #bf5f2f;
+  color: #fffaf4;
+}
+
+.mini-btn,
+.ghost-btn {
+  background: rgba(255, 255, 255, 0.76);
+  color: #2f241f;
+  border: 2rpx solid rgba(92, 61, 44, 0.12);
+}
+
+.empty-state {
+  text-align: center;
+  color: #8f7f72;
+  padding: 60rpx 12rpx;
+  font-size: 28rpx;
+}
+
+.task-card {
+  border-radius: 28rpx;
+  padding: 24rpx;
+  margin-top: 18rpx;
+}
+
+.task-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  flex: 1;
+}
+
+.status-pill {
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.status-queued {
+  color: #825c09;
+  background: #f7e7b8;
+}
+
+.status-running {
+  color: #8b531d;
+  background: #f7d6bb;
+}
+
+.status-completed {
+  color: #1d6a3b;
+  background: #d4ecd9;
+}
+
+.status-failed {
+  color: #95392b;
+  background: #f3d0c9;
+}
+
+.task-copy,
+.task-meta {
+  color: #7b6c61;
+}
+
+.task-copy {
+  margin-top: 16rpx;
+  line-height: 1.7;
+  font-size: 28rpx;
+}
+
+.task-meta {
+  margin-top: 14rpx;
+  font-size: 22rpx;
+}
+
+.task-actions {
+  margin-top: 20rpx;
+}

@@ -1,0 +1,11 @@
+{
+  "name": "taskweave",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TaskWeave multi-agent operations automation MVP with WeChat mini program, admin dashboard, and SQLite-backed orchestrator.",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node server/scripts/seed.js"
+  }
+}

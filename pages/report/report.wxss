@@ -1,0 +1,46 @@
+page {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, #f4ede1 0%, #f8f2ea 40%, #fffaf3 100%);
+}
+
+.page-shell {
+  padding: 24rpx;
+}
+
+.state-card,
+.report-card {
+  border-radius: 28rpx;
+  background: rgba(255, 250, 242, 0.96);
+  border: 2rpx solid rgba(92, 61, 44, 0.08);
+  box-shadow: 0 20rpx 50rpx rgba(101, 69, 50, 0.08);
+}
+
+.state-card {
+  padding: 48rpx 36rpx;
+  text-align: center;
+  color: #7b6c61;
+  margin-top: 24rpx;
+}
+
+.error {
+  color: #a44331;
+}
+
+.report-card {
+  margin-top: 24rpx;
+  padding: 32rpx;
+}
+
+.report-meta {
+  margin-bottom: 20rpx;
+  font-size: 24rpx;
+  color: #9a8a7e;
+}
+
+.report-content {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  color: #2f241f;
+  font-size: 28rpx;
+}

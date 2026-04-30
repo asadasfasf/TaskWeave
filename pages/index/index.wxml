@@ -1,0 +1,91 @@
+<navigation-bar title="TaskWeave" back="{{false}}" background="transparent"></navigation-bar>
+
+<scroll-view scroll-y class="page-scroll">
+  <view class="shell">
+    <view class="hero-card">
+      <view class="eyebrow">TaskWeave MVP</view>
+      <view class="hero-title">TaskWeave 协同运营引擎</view>
+      <view class="hero-copy">创建任务后，系统会自动拆解、排队、运行并生成结构化报告。</view>
+    </view>
+
+    <view class="stats-grid">
+      <view class="stat-card">
+        <text class="stat-label">任务总数</text>
+        <text class="stat-value">{{metrics.totalTasks}}</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-label">运行中</text>
+        <text class="stat-value">{{metrics.runningTasks}}</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-label">已完成</text>
+        <text class="stat-value">{{metrics.completedTasks}}</text>
+      </view>
+    </view>
+
+    <view class="panel-card">
+      <view class="section-head">
+        <view>
+          <view class="section-kicker">Create Task</view>
+          <view class="section-title">新建运营任务</view>
+        </view>
+      </view>
+
+      <input
+        class="field"
+        placeholder="任务标题，例如：618 活动自动化编排"
+        value="{{title}}"
+        bindinput="handleTitleInput"
+      />
+      <textarea
+        class="field textarea"
+        placeholder="任务目标，例如：提升报名转化率，统一内容、渠道和复盘输出。"
+        value="{{objective}}"
+        bindinput="handleObjectiveInput"
+      />
+      <textarea
+        class="field textarea context"
+        placeholder="上下文补充：渠道、资源限制、时间窗口、成功标准。"
+        value="{{context}}"
+        bindinput="handleContextInput"
+      />
+
+      <button class="primary-btn" loading="{{submitting}}" bindtap="submitTask">
+        创建并排队运行
+      </button>
+    </view>
+
+    <view class="panel-card">
+      <view class="section-head">
+        <view>
+          <view class="section-kicker">Task Feed</view>
+          <view class="section-title">任务列表</view>
+        </view>
+        <button class="mini-btn" bindtap="refresh">刷新</button>
+      </view>
+
+      <view wx:if="{{loading}}" class="empty-state">正在加载任务...</view>
+      <view wx:elif="{{tasks.length === 0}}" class="empty-state">还没有任务，先创建一条任务试跑完整闭环。</view>
+
+      <view
+        wx:else
+        wx:for="{{tasks}}"
+        wx:key="id"
+        class="task-card"
+        bindtap="openTask"
+        data-id="{{item.id}}"
+      >
+        <view class="task-head">
+          <view class="task-title">{{item.title}}</view>
+          <view class="status-pill {{item.statusView.className}}">{{item.statusView.label}}</view>
+        </view>
+        <view class="task-copy">{{item.objective}}</view>
+        <view class="task-meta">{{item.createdAt}}</view>
+        <view class="task-actions">
+          <button class="ghost-btn" catchtap="rerunTask" data-id="{{item.id}}">重新运行</button>
+          <button class="ghost-btn" catchtap="openTask" data-id="{{item.id}}">查看详情</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

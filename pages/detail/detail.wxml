@@ -1,0 +1,52 @@
+<navigation-bar title="任务详情" back="{{true}}" background="transparent"></navigation-bar>
+
+<view class="page-shell">
+  <view wx:if="{{loading}}" class="state-card">正在加载任务详情...</view>
+  <view wx:elif="{{error}}" class="state-card error">{{error}}</view>
+
+  <block wx:else>
+    <view class="summary-card">
+      <view class="summary-head">
+        <view class="summary-title">{{task.title}}</view>
+        <view class="status-pill {{task.statusView.className}}">{{task.statusView.text}}</view>
+      </view>
+      <view class="summary-copy">{{task.objective}}</view>
+      <view class="summary-context">{{task.context || '没有额外上下文'}}</view>
+      <view class="summary-meta">创建时间：{{task.createdAt}}</view>
+      <button class="primary-btn" bindtap="rerunTask">重新运行当前任务</button>
+    </view>
+
+    <view class="block-card">
+      <view class="block-title">执行步骤</view>
+      <view wx:if="{{task.steps.length === 0}}" class="empty-copy">任务刚创建，等待 Planner 接管。</view>
+      <view wx:for="{{task.steps}}" wx:key="id" class="step-card">
+        <view class="step-head">
+          <view>
+            <view class="step-title">{{item.title}}</view>
+            <view class="step-agent">{{item.agentKey}}</view>
+          </view>
+          <view class="status-pill {{item.statusView.className}}">{{item.statusView.text}}</view>
+        </view>
+        <view class="step-summary">{{item.output.summary || '等待输出'}}</view>
+      </view>
+    </view>
+
+    <view class="block-card">
+      <view class="block-title">Agent 日志</view>
+      <view wx:if="{{task.messages.length === 0}}" class="empty-copy">当前还没有日志。</view>
+      <view wx:for="{{task.messages}}" wx:key="id" class="log-row">
+        <text class="log-agent">{{item.agentKey}}</text>
+        <text class="log-content">{{item.content}}</text>
+      </view>
+    </view>
+
+    <view class="block-card">
+      <view class="block-title">报告预览</view>
+      <view wx:if="{{!task.report}}" class="empty-copy">任务完成后会自动生成报告。</view>
+      <block wx:else>
+        <text class="report-preview" selectable>{{reportPreview}}</text>
+        <button class="ghost-btn" bindtap="openReport">查看完整报告</button>
+      </block>
+    </view>
+  </block>
+</view>

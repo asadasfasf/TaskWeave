@@ -1,0 +1,9 @@
+page {
+  color: #2f241f;
+  background-color: #f6efe5;
+  font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+button::after {
+  border: none;
+}

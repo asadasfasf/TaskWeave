@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskWeave Console</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="dashboard-shell">
+      <section class="hero-card">
+        <p class="eyebrow">TaskWeave Console</p>
+        <h1>TaskWeave 协同运营引擎</h1>
+        <p class="hero-copy">
+          一个可运行的 MVP：任务创建、任务排队、Agent 协同执行、日志追踪和报告生成全部落库。
+        </p>
+      </section>
+
+      <section class="metrics-grid" id="metricsGrid"></section>
+
+      <section class="workspace-grid">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Create Task</p>
+              <h2>新建运营任务</h2>
+            </div>
+          </div>
+
+          <form id="taskForm" class="task-form">
+            <label>
+              <span>任务标题</span>
+              <input id="title" name="title" placeholder="例如：618 拉新 campaign 自动化排期" required />
+            </label>
+            <label>
+              <span>任务目标</span>
+              <textarea
+                id="objective"
+                name="objective"
+                rows="4"
+                placeholder="描述要达成的结果、受众和动作，例如提升转化、缩短协同周期。"
+                required
+              ></textarea>
+            </label>
+            <label>
+              <span>上下文补充</span>
+              <textarea
+                id="context"
+                name="context"
+                rows="5"
+                placeholder="填写渠道、限制、资源、时间窗口、成功标准等。"
+              ></textarea>
+            </label>
+            <button type="submit" class="primary-btn">创建并排队运行</button>
+            <p class="form-tip" id="formStatus"></p>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Task Feed</p>
+              <h2>任务列表</h2>
+            </div>
+            <button class="ghost-btn" id="refreshTasks">刷新</button>
+          </div>
+          <div class="task-list" id="taskList"></div>
+        </section>
+      </section>
+
+      <section class="workspace-grid">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Execution Detail</p>
+              <h2>执行细节</h2>
+            </div>
+          </div>
+          <div id="detailPane" class="detail-pane empty-state">选择左侧任务查看执行轨迹。</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Final Report</p>
+              <h2>报告预览</h2>
+            </div>
+          </div>
+          <article id="reportPane" class="report-pane empty-state">任务完成后会在这里渲染最终报告。</article>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

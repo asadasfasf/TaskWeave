@@ -1,0 +1,13 @@
+<navigation-bar title="报告查看" back="{{true}}" background="transparent"></navigation-bar>
+
+<view class="page-shell">
+  <view wx:if="{{loading}}" class="state-card">正在加载报告...</view>
+  <view wx:elif="{{error}}" class="state-card error">{{error}}</view>
+
+  <block wx:else>
+    <view class="report-card">
+      <view class="report-meta">{{report.createdAt}}</view>
+      <text class="report-content" selectable space="ensp">{{report.markdown}}</text>
+    </view>
+  </block>
+</view>
